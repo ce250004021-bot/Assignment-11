@@ -1,0 +1,44 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Student {
+  string name;
+  int age;
+  char gender;
+  string branch;
+};
+
+int main () {
+    int initialSize = 100;
+    int newSize = 200;
+    
+    Student* students = new
+    Student[initialSize];
+    
+    for (int i = 0; i < 100; i++) {
+       students[i].name = "Riya";
+       students[i].age = 18;
+       students[i].gender = 'F';
+       students[i].branch = "Civil";
+    }
+    
+    cout << "Array of " << initialSize << " students created.\n";
+    
+    Student* newStudents = new
+    Student[newSize];
+    
+    for (int i = 0; i < initialSize; i++) {
+        newStudents[i] = students[i];
+    }
+    
+    cout << "Array resized to " << newSize << " students.\n";
+    
+    delete[] students;
+    students = newStudents;
+    
+    delete[] newStudents;
+    
+    return 0;
+    
+}

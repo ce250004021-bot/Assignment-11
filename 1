@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int main () {
+    int initialSize = 100;
+    int newSize = 200;
+    
+    double* sales = new
+    double[initialSize];
+    
+    for (int i = 0; i < initialSize; i++) {
+        sales[i] = i * 10.5;
+    }
+    
+    cout << "Array of size " << initialSize << " created.\n" ;
+    
+    double* newSales = new
+    double[newSize];
+    
+    for (int i = 0; i < initialSize; i++) {
+        newSales[i] = sales[i];
+    }
+    
+    cout << "Array resized to " << newSize << " elements.\n";
+    
+    delete[] sales;
+    sales = newSales;
+    
+    delete[] newSales;
+    
+    return 0;
+    
+}
